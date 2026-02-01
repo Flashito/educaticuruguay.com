@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efectividad 2026-2027 - Educatic Uruguay</title>
+    
+    <!-- ==========================================
+         PIXEL DE META / FACEBOOK (ACTIVO)
+    ========================================== -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    fbq('init', '1368911001305991'); 
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1368911001305991&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- 1. Cargar Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Cargar React y ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- 3. Cargar Babel para traducir el código en el navegador -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        /* Animaciones personalizadas */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 font-sans">
+    
+    <!-- Contenedor donde React montará la app -->
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- ICONOS (SVG Inline para evitar dependencias externas complejas) ---
+        const Icon = ({ path, className, fill = "none" }) => (
+            <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                viewBox="0 0 24 24" 
+                fill={fill} 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeLinecap="round" 
+                strokeLinejoin="round" 
+                className={className}
+            >
+                {path}
+            </svg>
+        );
+
+        // Definición de paths para cada icono usado
+        const icons = {
+            Play: <polygon points="5 3 19 12 5 21 5 3" />,
+            CheckCircle2: <><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></>,
+            XCircle: <><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></>,
+            BookOpen: <><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></>,
+            Headphones: <><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><path d="M2 19h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/><path d="M19 19h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2h-2z"/></>,
+            FileText: <><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></>,
+            Clock: <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>,
+            ShieldCheck: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></>,
+            MessageCircle: <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>,
+            Users: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>,
+            ChevronDown: <path d="m6 9 6 6 6-6"/>,
+            ChevronUp: <path d="m18 15-6-6-6 6"/>,
+            Award: <><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></>,
+            AlertTriangle: <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>,
+            Mic: <><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></>,
+            Trophy: <><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></>,
+            GraduationCap: <path d="M22 10v6M2 10l10-5 10 5-10 5zM6 10v6a6 6 0 0 0 12 0v-6"/>,
+            Monitor: <><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></>,
+            Radio: <><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 1 0-8.49 0"/><path d="M19.07 4.93a10 10 0 1 0-14.14 0"/></>,
+            Zap: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>,
+            ArrowLeft: <><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></>,
+            Lock: <><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></>,
+            Scale: <><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></>,
+            LifeBuoy: <><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="14.83" y1="9.17" x2="18.36" y2="5.64"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></>,
+            Mail: <><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>,
+            HelpCircle: <><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></>,
+            Puzzle: <><path d="M19.439 15.416c-1.192 0-2.158 1.01-2.158 2.256 0 1.247.966 2.256 2.158 2.256s2.158-1.01 2.158-2.256c0-1.246-.966-2.256-2.158-2.256zM6.561 15.416c-1.191 0-2.158 1.01-2.158 2.256 0 1.247.967 2.256 2.158 2.256 1.192 0 2.158-1.01 2.158-2.256 0-1.246-.966-2.256-2.158-2.256z"/></>,
+            CreditCard: <><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></>,
+            ThumbsUp: <><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></>,
+            ThumbsDown: <><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z"/></>,
+            Check: <polyline points="20 6 9 17 4 12"/>,
+            ArrowRight: <><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></>
+        };
+
+        const LucideIcon = ({ name, className, fill }) => {
+            const iconPath = icons[name] || icons['Award']; // Fallback
+            return <Icon path={iconPath} className={className} fill={fill} />;
+        };
+
+        // --- COMPONENTES AUXILIARES ---
+
+        const AccordionItem = ({ title, children, isOpen, onClick }) => {
+            return (
+                <div className="border-b border-gray-200">
+                    <button
+                        className="w-full flex justify-between items-center py-4 px-2 text-left hover:bg-gray-50 transition-colors focus:outline-none"
+                        onClick={onClick}
+                    >
+                        <span className="font-semibold text-slate-800 text-lg md:text-xl">{title}</span>
+                        {isOpen ? <LucideIcon name="ChevronUp" className="text-blue-600 w-5 h-5 flex-shrink-0" /> : <LucideIcon name="ChevronDown" className="text-gray-400 w-5 h-5 flex-shrink-0" />}
+                    </button>
+                    <div
+                        className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                            isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                        }`}
+                    >
+                        <div className="p-4 text-gray-600 bg-gray-50 rounded-b-lg text-sm md:text-base leading-relaxed">
+                            {children}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // --- VISTAS LEGALES ---
+        const PrivacyPolicy = ({ onBack }) => (
+            <div className="min-h-screen bg-white text-slate-900 font-sans animate-fadeIn">
+                <nav className="bg-slate-900 text-white py-4 px-6 flex justify-between items-center sticky top-0 z-50 shadow-md">
+                    <div className="flex items-center gap-2 cursor-pointer" onClick={onBack}>
+                        <LucideIcon name="ArrowLeft" className="w-5 h-5 text-gray-400 hover:text-white transition-colors" />
+                        <div className="font-bold text-xl tracking-tight">EDUCATICURUGUAY<span className="text-blue-400">.COM</span></div>
+                    </div>
+                </nav>
+                <div className="max-w-3xl mx-auto py-12 px-6">
+                    <div className="flex items-center gap-3 mb-6">
+                        <LucideIcon name="Lock" className="w-8 h-8 text-blue-600" />
+                        <h1 className="text-3xl font-bold text-slate-900">Política de Privacidad</h1>
+                    </div>
+                    <p className="text-sm text-gray-500 mb-8">Última actualización: Diciembre 2024</p>
+                    <div className="prose prose-slate max-w-none space-y-8">
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 mb-3">1. Introducción</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                En <strong>Educatic Uruguay</strong>, respetamos tu privacidad y estamos comprometidos a proteger tus datos personales. Esta política de privacidad explica cómo recopilamos, usamos y protegemos tu información cuando visitas nuestro sitio web y adquieres nuestros cursos. Al utilizar nuestros servicios, aceptas las prácticas descritas en esta política.
+                            </p>
+                        </section>
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 mb-3">2. Información que Recopilamos</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Recopilamos información para proporcionarte una mejor experiencia educativa. Los tipos de datos incluyen:
+                            </p>
+                            <ul className="list-disc pl-5 mt-2 text-gray-600 space-y-2">
+                                <li><strong>Datos de Identificación:</strong> Nombre, dirección de correo electrónico y número de teléfono (necesarios para el acceso al curso).</li>
+                                <li><strong>Datos de Pago:</strong> Los pagos son procesados íntegramente por <strong>Hotmart</strong>. Nosotros no almacenamos ni tenemos acceso a tus datos completos de tarjeta de crédito.</li>
+                                <li><strong>Datos de Uso:</strong> Información sobre cómo navegas en nuestro sitio para mejorar la usabilidad (a través de cookies).</li>
+                            </ul>
+                        </section>
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 mb-3">3. Uso de Cookies y Tecnologías de Rastreo</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Utilizamos cookies y píxeles de seguimiento (como el <strong>Pixel de Meta/Facebook</strong>) para:
+                            </p>
+                            <ul className="list-disc pl-5 mt-2 text-gray-600 space-y-2">
+                                <li>Personalizar tu experiencia en el sitio.</li>
+                                <li>Mostrarte anuncios relevantes sobre el curso "Efectividad 2026-2027" en redes sociales.</li>
+                                <li>Analizar el tráfico del sitio para mejorar la velocidad y el contenido.</li>
+                            </ul>
+                        </section>
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 mb-3">4. Compartir Información con Terceros</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                No vendemos, comerciamos ni alquilamos tu información personal a terceros. Solo compartimos datos con proveedores de servicios esenciales para la operación del curso:
+                            </p>
+                            <ul className="list-disc pl-5 mt-2 text-gray-600 space-y-2">
+                                <li><strong>Hotmart:</strong> Para el procesamiento seguro de pagos y la entrega del acceso al área de miembros.</li>
+                                <li><strong>Herramientas de Email Marketing:</strong> Para enviarte los accesos, actualizaciones del temario y material de bonus.</li>
+                            </ul>
+                        </section>
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 mb-3">5. Tus Derechos</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Como usuario, tienes derecho a acceder, rectificar o solicitar la eliminación de tus datos personales de nuestra base de datos de correos en cualquier momento. Puedes darte de baja de nuestros correos haciendo clic en el enlace "Desuscribirse" al pie de cualquier email que recibas.
+                            </p>
+                        </section>
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 mb-3">6. Contacto</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Si tienes preguntas sobre esta política o sobre cómo manejamos tus datos, puedes contactarnos directamente a través de nuestro soporte oficial.
+                            </p>
+                        </section>
+                    </div>
+                    <div className="mt-12 pt-8 border-t border-gray-200">
+                        <button onClick={onBack} className="text-blue-600 font-bold hover:underline flex items-center gap-2">
+                            <LucideIcon name="ArrowLeft" className="w-4 h-4" /> Volver al Inicio
+                        </button>
+                    </div>
+                </div>
+                <footer className="bg-slate-900 text-slate-400 py-8 px-4 text-center text-sm border-t border-slate-800">
+                    <p>© 2024 EducaticUruguay.com. Todos los derechos reservados.</p>
+                </footer>
+            </div>
+        );
+
+        const TermsOfUse = ({ onBack }) => (
+            <div className="min-h-screen bg-white text-slate-900 font-sans animate-fadeIn">
+                <nav className="bg-slate-900 text-white py-4 px-6 flex justify-between items-center sticky top-0 z-50 shadow-md">
+                    <div className="flex items-center gap-2 cursor-pointer" onClick={onBack}>
+                        <LucideIcon name="ArrowLeft" className="w-5 h-5 text-gray-400 hover:text-white transition-colors" />
+                        <div className="font-bold text-xl tracking-tight">EDUCATICURUGUAY<span className="text-blue-400">.COM</span></div>
+                    </div>
+                </nav>
+                <div className="max-w-3xl mx-auto py-12 px-6">
+                    <div className="flex items-center gap-3 mb-6">
+                        <LucideIcon name="Scale" className="w-8 h-8 text-blue-600" />
+                        <h1 className="text-3xl font-bold text-slate-900">Términos de Uso</h1>
+                    </div>
+                    <p className="text-sm text-gray-500 mb-8">Última actualización: Diciembre 2024</p>
+                    <div className="prose prose-slate max-w-none space-y-8">
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 mb-3">1. Aceptación de los Términos</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Al adquirir el curso "Efectividad 2026-2027", aceptas cumplir con los siguientes términos y condiciones. Si no estás de acuerdo con alguna parte de los términos, no podrás acceder al servicio.
+                            </p>
+                        </section>
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 mb-3">2. Propiedad Intelectual y Uso de Cuenta</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Todo el contenido del curso (videos, audios, plantillas, PDFs) es propiedad exclusiva de Educatic Uruguay.
+                            </p>
+                            <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded my-4">
+                                <h4 className="font-bold text-red-700 text-sm uppercase mb-1">Importante:</h4>
+                                <p className="text-sm text-red-600">
+                                    El acceso es <strong>personal e intransferible</strong>. El sistema detecta accesos simultáneos desde diferentes ubicaciones geográficas. Compartir tu usuario y contraseña resultará en el bloqueo inmediato y permanente de la cuenta sin derecho a reembolso.
+                                </p>
+                            </div>
+                        </section>
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 mb-3">3. Política de Reembolsos</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Ofrecemos una garantía de satisfacción de <strong>7 días naturales</strong>. Si dentro de este plazo decides que el curso no es para ti, puedes solicitar la devolución del 100% de tu dinero directamente a través de la plataforma Hotmart. Pasado este plazo, no se realizarán devoluciones.
+                            </p>
+                        </section>
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 mb-3">4. Descargo de Responsabilidad (Disclaimer)</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Este programa es una herramienta de preparación y estudio. Educatic Uruguay proporciona las estrategias y conocimientos, pero <strong>no garantiza</strong> la obtención del cargo efectivo ni un puntaje específico, ya que esto depende del desempeño individual del alumno, la subjetividad del tribunal y factores externos el día de la prueba.
+                            </p>
+                        </section>
+                    </div>
+                    <div className="mt-12 pt-8 border-t border-gray-200">
+                        <button onClick={onBack} className="text-blue-600 font-bold hover:underline flex items-center gap-2">
+                            <LucideIcon name="ArrowLeft" className="w-4 h-4" /> Volver al Inicio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        );
+
+        const StudentSupport = ({ onBack }) => (
+            <div className="min-h-screen bg-white text-slate-900 font-sans animate-fadeIn">
+                <nav className="bg-slate-900 text-white py-4 px-6 flex justify-between items-center sticky top-0 z-50 shadow-md">
+                    <div className="flex items-center gap-2 cursor-pointer" onClick={onBack}>
+                        <LucideIcon name="ArrowLeft" className="w-5 h-5 text-gray-400 hover:text-white transition-colors" />
+                        <div className="font-bold text-xl tracking-tight">EDUCATICURUGUAY<span className="text-blue-400">.COM</span></div>
+                    </div>
+                </nav>
+                <div className="max-w-3xl mx-auto py-12 px-6">
+                    <div className="flex items-center gap-3 mb-6">
+                        <LucideIcon name="LifeBuoy" className="w-8 h-8 text-green-600" />
+                        <h1 className="text-3xl font-bold text-slate-900">Soporte al Alumno</h1>
+                    </div>
+                    <p className="text-lg text-gray-600 mb-8">
+                        ¿Tienes algún problema técnico o dudas sobre el acceso? Estamos aquí para ayudarte.
+                    </p>
+                    <div className="grid md:grid-cols-2 gap-6 mb-12">
+                        <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 hover:shadow-md transition-shadow">
+                            <LucideIcon name="Mail" className="w-8 h-8 text-blue-500 mb-3" />
+                            <h3 className="font-bold text-lg mb-2">Soporte por Email</h3>
+                            <p className="text-sm text-gray-600 mb-4">Para consultas administrativas o problemas de facturación.</p>
+                            <a href="mailto:cursosdigitaleshoy@gmail.com" className="text-blue-600 font-bold hover:underline text-sm">
+                                cursosdigitaleshoy@gmail.com
+                            </a>
+                        </div>
+                        <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 hover:shadow-md transition-shadow">
+                            <LucideIcon name="MessageCircle" className="w-8 h-8 text-green-500 mb-3" />
+                            <h3 className="font-bold text-lg mb-2">Chat Directo</h3>
+                            <p className="text-sm text-gray-600 mb-2">
+                                Para respuestas rápidas y dudas sobre el contenido.
+                                <br/>
+                                <span className="text-xs font-bold text-slate-500 mt-1 block uppercase tracking-wide">
+                                    (Solo para mensajes - No llamadas)
+                                </span>
+                            </p>
+                            <a href="https://wa.me/59898443951" target="_blank" rel="noopener noreferrer" className="text-green-600 font-bold hover:underline text-sm mb-2 block">
+                                Abrir WhatsApp (098 443 951)
+                            </a>
+                            {/* NUEVO TEXTO DE PAGO AQUÍ */}
+                            <p className="text-xs text-slate-400 mt-2 border-t border-gray-100 pt-2">
+                                Si necesitás consultar opciones de pago, podés hacerlo por WhatsApp.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="mb-8">
+                        <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <LucideIcon name="HelpCircle" className="w-5 h-5 text-orange-500" /> Preguntas Frecuentes
+                        </h3>
+                        <div className="space-y-4">
+                            <div className="bg-white border border-gray-200 rounded-lg p-4">
+                                <h4 className="font-bold text-slate-800 mb-2">Compré el curso pero no me llegó el mail.</h4>
+                                <p className="text-sm text-gray-600">
+                                    El correo llega automáticamente desde <strong>Hotmart</strong>. Por favor, revisa tu carpeta de SPAM o Promociones. El asunto suele ser "Compra Aprobada: Acceso a Efectividad 2026-2027". Si no lo encuentras, escríbenos por WhatsApp con tu comprobante.
+                                </p>
+                            </div>
+                            
+                            {/* NUEVA PREGUNTA DE PAGO */}
+                            <div className="bg-white border border-gray-200 rounded-lg p-4">
+                                <h4 className="font-bold text-slate-800 mb-2">¿Qué opciones de pago hay?</h4>
+                                <p className="text-sm text-gray-600">
+                                    El pago principal se realiza a través de la plataforma Hotmart. 
+                                    <br/><br/>
+                                    <strong>¡Nuevo! Ahora podés pagar en 6 cuotas sin interés de aprox. $1.400 UYU con Mercado Pago.</strong> 
+                                    <br/>Esta opción es ideal para evitar los límites de las tarjetas internacionales y facilitar el acceso inmediato a los 6 módulos del sistema. También podés coordinar transferencia (eBROU, Prex, MiDinero) por WhatsApp.
+                                </p>
+                            </div>
+
+                            <div className="bg-white border border-gray-200 rounded-lg p-4">
+                                <h4 className="font-bold text-slate-800 mb-2">¿Cómo accedo desde mi celular?</h4>
+                                <p className="text-sm text-gray-600">
+                                    Puedes descargar la aplicación <strong>Hotmart Sparkle</strong> en Android o iOS e ingresar con el mismo email de tu compra. Ahí tendrás todos los audios y videos disponibles offline.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="mt-12 pt-8 border-t border-gray-200">
+                        <button onClick={onBack} className="text-blue-600 font-bold hover:underline flex items-center gap-2">
+                            <LucideIcon name="ArrowLeft" className="w-4 h-4" /> Volver al Inicio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        );
+
+        // --- PÁGINA PRINCIPAL (CONTENEDOR) ---
+        function LandingPage() {
+            const [currentView, setCurrentView] = useState('landing'); // 'landing' | 'privacy' | 'terms' | 'support'
+            const [openSection, setOpenSection] = useState(0);
+
+            // Fecha límite: 12 de Febrero de 2026 para el examen (No se usará, pero queda en el código por si acaso)
+            const deadline = "2026-02-12T08:00:00"; 
+            const checkoutLink = "https://pay.hotmart.com/B103307782A"; 
+            
+            // CONFIGURACIÓN DE WHATSAPP
+            const phone = "59898443951";
+            
+            // 1. Mensaje para consulta general (Botón flotante y soporte)
+            const msgGeneral = "Hola Jorge 👋 estoy averiguando por la preparación 2026.%0A%0ATe cuento mi caso y me decís si el curso es para mí";
+            const whatsappLink = `https://wa.me/${phone}?text=${msgGeneral}`;
+
+            // 2. Mensaje específico para fricción de pago (Link debajo del precio)
+            const msgPago = "Hola Jorge, quiero sumarme a la preparación pero prefiero hacerlo por transferencia o tengo dudas con el pago.";
+            const whatsappPagoLink = `https://wa.me/${phone}?text=${msgPago}`;
+
+            const toggleSection = (index) => {
+                setOpenSection(openSection === index ? -1 : index);
+            };
+
+            // Renderizado condicional de las vistas
+            if (currentView === 'privacy') {
+                return <PrivacyPolicy onBack={() => setCurrentView('landing')} />;
+            }
+            if (currentView === 'terms') {
+                return <TermsOfUse onBack={() => setCurrentView('landing')} />;
+            }
+            if (currentView === 'support') {
+                return <StudentSupport onBack={() => setCurrentView('landing')} />;
+            }
+
+            // Vista Principal (Landing Page)
+            return (
+                <div className="font-sans text-slate-900 bg-white min-h-screen relative overflow-x-hidden">
+                    <nav className="bg-slate-900 text-white py-4 px-6 flex justify-between items-center sticky top-0 z-50 shadow-md">
+                        <div 
+                            className="font-bold text-xl tracking-tight cursor-pointer"
+                            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                        >
+                            EDUCATICURUGUAY<span className="text-blue-400">.COM</span>
+                        </div>
+                        <a 
+                            href={whatsappLink}
+                            target="_blank" rel="noopener noreferrer"
+                            className="bg-green-500 hover:bg-green-600 text-white text-xs font-bold py-2 px-4 rounded-full transition transform hover:scale-105"
+                        >
+                            INSCRIBIRME
+                        </a>
+                    </nav>
+
+                    <header className="relative bg-slate-900 text-white pt-10 pb-20 px-4 md:px-8 text-center overflow-hidden">
+                        <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                            <div className="absolute right-0 top-0 w-64 h-64 bg-blue-500 rounded-full filter blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+                            <div className="absolute left-0 bottom-0 w-80 h-80 bg-orange-500 rounded-full filter blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
+                        </div>
+
+                        <div className="max-w-3xl mx-auto relative z-10">
+                            <span className="inline-block py-1 px-3 rounded-full bg-blue-900/50 border border-blue-500/30 text-blue-300 text-xs font-bold tracking-wider mb-6">
+                                ATENCIÓN DOCENTES SUPLENTES E INTERINOS
+                            </span>
+                            
+                            {/* 1. CAMBIO HERO: Mensaje más empático y validador */}
+                            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-6">
+                                Cuando estudiar mucho <br/>
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
+                                    ya no alcanza.
+                                </span>
+                            </h1>
+
+                            <p className="text-gray-300 text-lg md:text-xl mb-8 leading-relaxed">
+                                Tanto si venís estudiando sin rumbo, como si todavía no empezaste: este sistema ordena tu preparación para que 1 hora rinda por 3.
+                            </p>
+
+                            <div className="mx-auto w-full max-w-[320px] aspect-[9/16] bg-black rounded-2xl shadow-2xl border-4 border-slate-800 overflow-hidden relative mb-8 group">
+                                <iframe 
+                                    className="w-full h-full"
+                                    src="https://www.youtube.com/embed/OLC0tWFQECc" 
+                                    title="Video Vertical de Presentación" 
+                                    frameBorder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    allowFullScreen
+                                ></iframe>
+                            </div>
+
+                            <a 
+                                href={whatsappLink}
+                                target="_blank" rel="noopener noreferrer"
+                                className="block w-full md:w-auto bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg py-4 px-8 rounded-lg shadow-lg shadow-orange-500/30 transition-all transform hover:-translate-y-1 mb-4 md:mx-auto md:max-w-md flex items-center justify-center gap-2"
+                            >
+                                <LucideIcon name="MessageCircle" className="w-5 h-5" fill="white" />
+                                Coordinar acceso por WhatsApp <span className="text-xs font-normal opacity-90 block md:inline">(Transferencia o Cuotas)</span>
+                            </a>
+                            
+                            <p className="text-xs text-slate-500 mt-2 max-w-lg mx-auto leading-snug">
+                                Nota: Muchas docentes eligen escribir primero para consultar y entender si esta preparación es para su situación. Es totalmente normal. Podés hacerlo sin compromiso.
+                            </p>
+
+                            <div className="mt-4">
+                                <a 
+                                    href={checkoutLink}
+                                    className="text-slate-400 hover:text-white text-sm underline decoration-slate-600 hover:decoration-white transition-all"
+                                >
+                                    Pagar con tarjeta internacional (Hotmart)
+                                </a>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* 2. VALIDACIÓN (Ya existente) - Mantenemos esto alto */}
+                    <section className="py-16 px-4 bg-gray-50 border-b border-gray-200">
+                        <div className="max-w-3xl mx-auto">
+                            <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mb-8 text-center">
+                                Validemos tu recorrido hasta acá
+                            </h2>
+                            <div className="space-y-6">
+                                <div className="flex items-start bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                                    <div className="flex-shrink-0 mr-4">
+                                        <LucideIcon name="FileText" className="w-8 h-8 text-blue-500" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold text-lg text-slate-800 mb-1">Ya tenés el material</h3>
+                                        <p className="text-gray-600">Probablemente tenés carpetas llenas de PDFs, resúmenes comprados y horas de lectura encima. El desafío no es conseguir más información, sino saber qué recortar y qué priorizar.</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                                    <div className="flex-shrink-0 mr-4">
+                                        <LucideIcon name="Users" className="w-8 h-8 text-blue-500" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold text-lg text-slate-800 mb-1">Tenés la experiencia</h3>
+                                        <p className="text-gray-600">Sabés lo que pasa en el aula. El problema es traducir esa práctica al lenguaje técnico y rígido que espera leer el tribunal.</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                                    <div className="flex-shrink-0 mr-4">
+                                        <LucideIcon name="Award" className="w-8 h-8 text-blue-500" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold text-lg text-slate-800 mb-1">Hiciste el esfuerzo</h3>
+                                        <p className="text-gray-600">Has dedicado horas. Ahora se trata de que esas horas rindan en el papel, organizando tu discurso para que no queden dudas de tu idoneidad.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* 3. NUEVO BLOQUE: 1 o 2 horas por día (Tranquilizador) */}
+                    <section className="py-16 px-4 bg-white border-b border-gray-100">
+                        <div className="max-w-4xl mx-auto">
+                            <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mb-8 text-center">
+                                Si hoy empezás dedicando 1 o 2 horas diarias con método:
+                            </h2>
+                            <div className="grid md:grid-cols-2 gap-6">
+                                <div className="flex items-start p-4 bg-green-50 rounded-lg">
+                                    <LucideIcon name="CheckCircle2" className="w-6 h-6 text-green-600 flex-shrink-0 mr-3 mt-1" />
+                                    <p className="text-slate-700"><strong>Ordenás el caos de bibliografía:</strong> Sabrás exactamente qué leer y qué descartar hoy.</p>
+                                </div>
+                                <div className="flex items-start p-4 bg-green-50 rounded-lg">
+                                    <LucideIcon name="CheckCircle2" className="w-6 h-6 text-green-600 flex-shrink-0 mr-3 mt-1" />
+                                    <p className="text-slate-700"><strong>Entrenás la escritura técnica:</strong> Practicarás la estructura que evalúa el tribunal, no solo contenido.</p>
+                                </div>
+                                <div className="flex items-start p-4 bg-green-50 rounded-lg">
+                                    <LucideIcon name="CheckCircle2" className="w-6 h-6 text-green-600 flex-shrink-0 mr-3 mt-1" />
+                                    <p className="text-slate-700"><strong>Dejás de memorizar sin sentido:</strong> Empezarás a comprender la lógica para defender tu postura.</p>
+                                </div>
+                                <div className="flex items-start p-4 bg-green-50 rounded-lg">
+                                    <LucideIcon name="CheckCircle2" className="w-6 h-6 text-green-600 flex-shrink-0 mr-3 mt-1" />
+                                    <p className="text-slate-700"><strong>Llegás al 12 de febrero con seguridad:</strong> Evitando el desgaste mental y el "burnout" previo al examen.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* 4. NUEVO BLOQUE: FILTRO TEMPRANO */}
+                    <section className="py-16 px-4 bg-slate-50 border-b border-gray-200">
+                        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                            {/* Para quién ES */}
+                            <div className="bg-white p-8 rounded-xl shadow-sm border-t-4 border-green-500">
+                                <div className="flex items-center gap-3 mb-4">
+                                    <LucideIcon name="ThumbsUp" className="w-6 h-6 text-green-600" />
+                                    <h3 className="font-bold text-lg text-slate-800">Este curso es para vos si...</h3>
+                                </div>
+                                <ul className="space-y-3 text-sm text-gray-600">
+                                    <li className="flex items-start"><LucideIcon name="Check" className="w-4 h-4 text-green-500 mr-2 mt-1" /> Buscás orden y claridad en el estudio.</li>
+                                    <li className="flex items-start"><LucideIcon name="Check" className="w-4 h-4 text-green-500 mr-2 mt-1" /> Querés entender qué busca realmente el tribunal.</li>
+                                    <li className="flex items-start"><LucideIcon name="Check" className="w-4 h-4 text-green-500 mr-2 mt-1" /> Valorás tu tiempo y querés optimizarlo.</li>
+                                    <li className="flex items-start"><LucideIcon name="Check" className="w-4 h-4 text-green-500 mr-2 mt-1" /> Estás dispuesto/a a confiar en una estrategia probada.</li>
+                                </ul>
+                            </div>
+
+                            {/* Para quién NO es */}
+                            <div className="bg-white p-8 rounded-xl shadow-sm border-t-4 border-red-500">
+                                <div className="flex items-center gap-3 mb-4">
+                                    <LucideIcon name="ThumbsDown" className="w-6 h-6 text-red-600" />
+                                    <h3 className="font-bold text-lg text-slate-800">No es para vos si...</h3>
+                                </div>
+                                <ul className="space-y-3 text-sm text-gray-600">
+                                    <li className="flex items-start"><LucideIcon name="XCircle" className="w-4 h-4 text-red-500 mr-2 mt-1" /> Buscás una "fórmula mágica" para aprobar sin estudiar.</li>
+                                    <li className="flex items-start"><LucideIcon name="XCircle" className="w-4 h-4 text-red-500 mr-2 mt-1" /> Querés que alguien escriba el ensayo por vos.</li>
+                                    <li className="flex items-start"><LucideIcon name="XCircle" className="w-4 h-4 text-red-500 mr-2 mt-1" /> Creés que "más páginas escritas" aseguran mejor nota.</li>
+                                    <li className="flex items-start"><LucideIcon name="XCircle" className="w-4 h-4 text-red-500 mr-2 mt-1" /> No estás abierto/a a cambiar tu forma tradicional de estudiar.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* 5. AUTORIDAD (Movido después del filtro) */}
+                    <section className="py-16 px-4 bg-white border-b border-gray-100">
+                        <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-12 items-center">
+                            <div className="w-full md:w-1/3 flex flex-col items-center">
+                                <div className="w-48 h-48 md:w-64 md:h-64 mb-6 relative group">
+                                    <img 
+                                        src="https://i.imgur.com/bAjRBak.jpg" 
+                                        alt="Jorge Ferreira" 
+                                        className="w-full h-full object-cover rounded-full border-4 border-blue-500 shadow-xl"
+                                        onError={(e) => { e.currentTarget.src = "https://via.placeholder.com/300x300.png?text=FOTO+JORGE"; }}
+                                    />
+                                    <div className="absolute bottom-4 right-4 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-md shadow-sm">
+                                        Jorge Ferreira
+                                    </div>
+                                </div>
+                                <h4 className="text-lg font-bold text-slate-800 mb-1">Jorge Ferreira</h4>
+                                <p className="text-blue-600 text-sm font-semibold mb-4">Maestro Adscriptor & Dinamizador</p>
+                                
+                                <div className="flex flex-wrap justify-center gap-2">
+                                    <span className="bg-slate-100 text-slate-600 text-[10px] px-2 py-1 rounded font-bold uppercase border border-slate-200">Maestro Adscriptor</span>
+                                    <span className="bg-slate-100 text-slate-600 text-[10px] px-2 py-1 rounded font-bold uppercase border border-slate-200">Docente IFD</span>
+                                    <span className="bg-orange-100 text-orange-600 text-[10px] px-2 py-1 rounded font-bold uppercase border border-orange-200">Premio NODO</span>
+                                </div>
+                            </div>
+                            <div className="w-full md:w-2/3">
+                                <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6 leading-tight">
+                                    Este programa nace de vivir el concurso desde adentro, <span className="text-blue-600">no desde la teoría.</span>
+                                </h2>
+                                <div className="space-y-4 text-gray-600 leading-relaxed mb-6 text-lg">
+                                    <p>Soy <strong>Jorge Ferreira</strong>, Maestro y docente del sistema público. Actualmente soy <strong>Maestro Adscriptor</strong> en una Escuela APRENDER, donde oriento prácticas docentes reales todos los días.</p>
+                                    <p>También soy docente de Tecnología en el IFD. He unido estos dos mundos para crear algo que funcione para el maestro real: el que tiene poco tiempo y mucha presión.</p>
+                                </div>
+                                
+                                <div className="mb-6">
+                                    <div className="w-full rounded-xl overflow-hidden shadow-md border border-slate-200 bg-black max-w-lg">
+                                        <div className="relative pb-[56.25%] h-0">
+                                            <iframe 
+                                                className="absolute top-0 left-0 w-full h-full"
+                                                src="https://www.youtube.com/embed/QIXF_Uvs_3Q?si=xF7vUrp0L1QXJxg_&start=56" 
+                                                title="Mención Senadora" 
+                                                frameBorder="0" 
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                                allowFullScreen
+                                            ></iframe>
+                                        </div>
+                                    </div>
+                                    <p className="text-xs text-gray-500 mt-2 italic">*Reconocimiento público por referente de la comunicación.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* 6. MÉTODO Y SOLUCIÓN (Movido más abajo) */}
+                    <section className="py-16 px-4 bg-white">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <span className="text-blue-600 font-bold tracking-wider text-sm uppercase mb-2 block">La Solución: Metodología Neuro-Oposición</span>
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">
+                                Presentamos: EFECTIVIDAD 2026-2027
+                            </h2>
+                            <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
+                                Un método <strong>Audio-Visual, Rítmico y Gamificado</strong> que transforma la teoría densa en estructuras listas para usar.
+                            </p>
+                            <div className="grid md:grid-cols-3 gap-8 text-left">
+                                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:shadow-lg transition-shadow">
+                                    <div className="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-blue-600">
+                                        <LucideIcon name="Headphones" className="w-6 h-6" />
+                                    </div>
+                                    <h3 className="font-bold text-xl mb-2">Podcast & Ritmo</h3>
+                                    <p className="text-gray-600 text-sm">Fijación Rítmica para estudiar mientras viajas, cocinas o descansas. Aprovecha los tiempos muertos con audios estratégicos.</p>
+                                </div>
+                                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:shadow-lg transition-shadow">
+                                    <div className="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-orange-600">
+                                        <LucideIcon name="Zap" className="w-6 h-6" />
+                                    </div>
+                                    <h3 className="font-bold text-xl mb-2">Códigos de Memoria</h3>
+                                    <p className="text-gray-600 text-sm">Sistemas Mnemotécnicos (D.O.R.E., M.A.P.A.) para recordar y citar autores complejos sin fallar en el examen.</p>
+                                </div>
+                                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:shadow-lg transition-shadow">
+                                    <div className="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-green-600">
+                                        <LucideIcon name="Puzzle" className="w-6 h-6" />
+                                    </div>
+                                    <h3 className="font-bold text-xl mb-2">Gamificación Offline</h3>
+                                    <p className="text-gray-600 text-sm"><strong>"El Cuaderno de Verano"</strong>. Sopas de letras y crucigramas para mantenerte activo durante el receso sin pantallas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="py-16 px-4 bg-slate-50">
+                        <div className="max-w-3xl mx-auto">
+                            <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mb-2 text-center">
+                                Lo que vas a dominar (Sumario Oficial)
+                            </h2>
+                            <p className="text-center text-gray-500 mb-8 text-sm">Basado en el Temario Oficial 2026-2027</p>
+                            <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                                <AccordionItem title="MÓDULO 1: ESTRATEGIA Y BLINDAJE (El Meta-Juego)" isOpen={openSection === 0} onClick={() => toggleSection(0)}>
+                                    <p className="mb-2"><strong>Objetivo:</strong> Táctica de examen, gestión emocional y seguridad personal.</p>
+                                    <ul className="list-disc pl-5 space-y-1 text-sm">
+                                        <li><strong>Seguridad y Calma:</strong> Código <strong>G.R.A.F.O.</strong> (Uso del grafito, Respiración 4-4-4, Orden).</li>
+                                        <li><strong>La Auditoría:</strong> Herramienta "Matriz Muda" para detectar lagunas de memoria antes del día clave.</li>
+                                        <li><strong>El Arquitecto:</strong> "Esquema de 10 Minutos" para planificar ensayos de 3 horas sin bloquearse.</li>
+                                    </ul>
+                                </AccordionItem>
+                                <AccordionItem title="MÓDULO 2: NORMATIVA Y REGLAMENTO (Las Reglas)" isOpen={openSection === 1} onClick={() => toggleSection(1)}>
+                                    <p className="mb-2"><strong>Objetivo:</strong> Conocer el reglamento mejor que el tribunal para evitar anulaciones y maximizar el puntaje técnico.</p>
+                                    <ul className="list-disc pl-5 space-y-1 text-sm">
+                                        <li><strong>Reglamento Art. 29:</strong> Análisis profundo de lo que se permite y lo que no.</li>
+                                        <li><strong>Pautas de Valoración:</strong> Qué busca exactamente el tribunal cuando corrige (la rúbrica oculta).</li>
+                                        <li><strong>El Auditor (Autocorrección):</strong> Checklist oficial para validar tu propia propuesta.</li>
+                                    </ul>
+                                </AccordionItem>
+                                <AccordionItem title="MÓDULO 3: CIENCIAS DE LA EDUCACIÓN (Los Cimientos)" isOpen={openSection === 2} onClick={() => toggleSection(2)}>
+                                    <p className="mb-2"><strong>Objetivo:</strong> Dominar el marco teórico con <strong>códigos mnemotécnicos</strong> para citar autores sin fallar.</p>
+                                    <ul className="list-disc pl-5 space-y-1 text-sm">
+                                        <li>Lección 1: Formación Docente. Código: <strong>D.O.R.E.</strong> (Davini, Alliaud).</li>
+                                        <li>Lección 2: El Contrato Didáctico. Código: <strong>C.O.N.T.R.A.</strong> (Brousseau).</li>
+                                        <li>Lección 5: Disciplina y Poder. Código: <strong>F.O.C.O.</strong> (Foucault).</li>
+                                        <li>Lección 6: Capital Cultural. Código: <strong>M.A.P.A.</strong> (Bourdieu).</li>
+                                        <li>Lección 7: Psicología del Aprendizaje. Código: <strong>P.U.E.N.T.E.</strong> (Vygotski, Piaget).</li>
+                                    </ul>
+                                </AccordionItem>
+                                <AccordionItem title="MÓDULO 4: DIDÁCTICA APLICADA (El Aula Real)" isOpen={openSection === 3} onClick={() => toggleSection(3)}>
+                                    <p className="mb-2"><strong>Objetivo:</strong> Diseñar intervenciones prácticas, alejándose de la teoría vacía.</p>
+                                    <ul className="list-disc pl-5 space-y-1 text-sm">
+                                        <li><strong>Matemática:</strong> Código M.A.T.E. (Variable Didáctica, Validación).</li>
+                                        <li><strong>Lengua:</strong> Código L.U.P.A. (Inferencias, Cassany).</li>
+                                        <li><strong>Biología e Inclusión:</strong> Código R.A.I. (DUA).</li>
+                                        <li><strong>Historia:</strong> Código C.I.A. (Fuentes, Heurística).</li>
+                                        <li><strong>Escritura y TIC:</strong> Código C.L.I.C. (Multimodalidad).</li>
+                                    </ul>
+                                </AccordionItem>
+                                <AccordionItem title="🎁 BONUS TRACK: EL CUADERNO DE VERANO" isOpen={openSection === 4} onClick={() => toggleSection(4)}>
+                                    <p className="mb-2"><strong>Objetivo:</strong> Mantenimiento activo durante el receso mediante pasatiempos impresos (Sin pantallas).</p>
+                                    <ul className="list-disc pl-5 space-y-1 text-sm">
+                                        <li><strong>"El Cazador de Autores":</strong> Sopas de Letras para fijar apellidos complejos.</li>
+                                        <li><strong>"Crucigramas Conceptuales":</strong> Validar precisión teórica (Habitus, Transposición).</li>
+                                        <li><strong>"Flashcards de Bolsillo":</strong> Tarjetas recortables para repaso exprés.</li>
+                                    </ul>
+                                </AccordionItem>
+                            </div>
+                            <div className="text-center mt-8">
+                                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="text-blue-600 font-bold hover:underline text-sm flex items-center justify-center gap-2">
+                                    Solicitar temario completo por WhatsApp <LucideIcon name="ArrowLeft" className="w-4 h-4 rotate-180" />
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="py-20 px-4 bg-slate-900 text-white relative">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">LA INVERSIÓN QUE TRANSFORMA TU CARRERA</h2>
+                            
+                            <p className="text-lg text-gray-300 mb-8">
+                                Tienes dos caminos para tu futuro docente:<br/>
+                                1. Seguir dependiendo de la suerte en la elección de cargos y la inestabilidad de las suplencias.<br/>
+                                2. Tomar el control HOY, asegurar tu puntaje y lograr la <strong>Efectividad de por vida</strong>.
+                            </p>
+                            
+                            <div className="bg-slate-800 inline-block px-6 py-2 rounded-full mb-8 border border-slate-700">
+                                <span className="text-orange-400 font-bold text-sm">💡 No es un curso más. Es un sistema para un momento crítico de tu carrera.</span>
+                            </div>
+                            
+                            <div className="bg-white text-slate-900 rounded-2xl p-8 max-w-md mx-auto shadow-2xl relative overflow-hidden">
+                                <div className="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">50% OFF</div>
+                                <div className="mb-4">
+                                    <span className="text-gray-400 line-through text-lg">Precio Regular: $400 USD</span>
+                                    <div className="text-4xl md:text-5xl font-extrabold text-slate-900 mt-2">$197 USD</div>
+                                    <span className="text-green-600 font-bold text-sm bg-green-100 px-2 py-1 rounded mt-2 inline-block">Pago Único - Acceso de por vida</span>
+                                </div>
+                                
+                                <a 
+                                    href={whatsappLink}
+                                    target="_blank" rel="noopener noreferrer"
+                                    className="block w-full bg-orange-500 hover:bg-orange-600 text-white font-bold text-xl py-4 px-4 rounded-lg shadow-lg transition-transform transform hover:-translate-y-1 mb-4 flex items-center justify-center gap-2"
+                                >
+                                    <LucideIcon name="MessageCircle" className="w-6 h-6" fill="white" />
+                                    Coordinar acceso por WhatsApp <span className="text-xs font-normal opacity-90 block md:inline">(Transferencia o Cuotas)</span>
+                                </a>
+
+                                <div className="mt-3 mb-3 bg-blue-50 border border-blue-200 rounded-lg p-2 text-center">
+                                    <p className="text-sm font-bold text-blue-800">
+                                        ¡Nuevo! Pagá en 6 cuotas sin interés de aprox. $1.400 UYU con Mercado Pago
+                                    </p>
+                                </div>
+                                
+                                <p className="text-xs text-slate-500 mt-3 max-w-sm mx-auto leading-snug">
+                                    Nota: Muchas docentes eligen escribir primero para consultar y entender si esta preparación es para su situación. Es totalmente normal. Podés hacerlo sin compromiso.
+                                </p>
+
+                                <div className="mt-6 border-t border-gray-100 pt-4">
+                                    <a 
+                                        href={checkoutLink}
+                                        className="text-slate-400 hover:text-slate-600 text-sm underline decoration-slate-300 hover:decoration-slate-600 transition-all flex items-center justify-center gap-1"
+                                    >
+                                        <LucideIcon name="CreditCard" className="w-4 h-4" />
+                                        Pagar con tarjeta internacional (Hotmart)
+                                    </a>
+                                </div>
+
+                                <div className="bg-blue-50 border border-blue-100 rounded-lg p-3 text-left flex items-start mt-6">
+                                    <LucideIcon name="Users" className="w-6 h-6 text-blue-500 flex-shrink-0 mr-2 mt-1" />
+                                    <div>
+                                        <p className="text-xs font-bold text-blue-800 mb-1">💡 Smart Tip:</p>
+                                        <p className="text-xs text-blue-700 leading-snug">¿Tienes colegas que también concursan? El sistema permite el acceso multidispositivo. <strong> ¡Únanse y adquieran el programa juntos!</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="py-16 px-4 bg-white">
+                        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                            <div className="flex flex-col items-center text-center p-6 border-2 border-dashed border-orange-200 rounded-xl bg-orange-50/50">
+                                <div className="bg-orange-100 p-3 rounded-full mb-4 text-orange-600"><LucideIcon name="Zap" className="w-8 h-8" /></div>
+                                <h3 className="font-bold text-lg mb-2">🎁 BONUS: ACCESO INMEDIATO</h3>
+                                <p className="text-gray-600 text-sm"><strong>"El Kit de Emergencia"</strong>. Al inscribirte recibes acceso instantáneo a audios exclusivos. Empieza a estudiar hoy mismo y adelanta camino sin esperas.</p>
+                            </div>
+                            <div className="flex flex-col items-center text-center p-6 border border-gray-100 rounded-xl shadow-sm">
+                                <div className="bg-slate-100 p-3 rounded-full mb-4 text-slate-700"><LucideIcon name="ShieldCheck" className="w-8 h-8" /></div>
+                                <h3 className="font-bold text-lg mb-2">GARANTÍA DE 7 DÍAS</h3>
+                                <p className="text-gray-600 text-sm mb-2">Prueba el método. Si sientes que no te ahorra tiempo o no es para ti, te devolvemos el 100% del dinero.</p>
+                                <p className="text-xs text-slate-500 font-bold">"No es una preparación milagrosa. Es una preparación posible."</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* 5. FAQ MÍNIMO Y CLARO */}
+                    <section className="py-16 px-4 bg-gray-50 border-t border-gray-200">
+                        <div className="max-w-3xl mx-auto">
+                            <h2 className="text-2xl font-bold text-center mb-8 text-slate-800">Preguntas Frecuentes sobre el Acceso</h2>
+                            <div className="space-y-4">
+                                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                                    <h4 className="font-bold text-slate-800 mb-2">¿Cómo accedo al curso?</h4>
+                                    <p className="text-sm text-gray-600">
+                                        El acceso es <strong>100% online y privado</strong>. Una vez confirmado el pago, recibís tus credenciales por mail y podés entrar a la plataforma inmediatamente desde cualquier dispositivo.
+                                    </p>
+                                </div>
+                                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                                    <h4 className="font-bold text-slate-800 mb-2">¿Cómo se paga?</h4>
+                                    <p className="text-sm text-gray-600">
+                                        Tenés dos opciones principales: <strong>Mercado Pago</strong> (con opción de cuotas en moneda local) o <strong>transferencia bancaria/redes de cobranza</strong> (Prex, MiDinero, BROU). Todo se coordina de forma segura.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer className="bg-slate-900 text-slate-400 py-12 px-4 text-center text-sm border-t border-slate-800">
+                        <div className="max-w-4xl mx-auto">
+                            <p className="mb-4 text-white font-bold text-lg">EDUCATICURUGUAY.COM</p>
+                            <div className="flex justify-center gap-6 mb-8 flex-wrap">
+                                <button onClick={() => setCurrentView('privacy')} className="hover:text-white transition-colors">Política de Privacidad</button>
+                                <button onClick={() => setCurrentView('terms')} className="hover:text-white transition-colors">Términos de Uso</button>
+                                <button onClick={() => setCurrentView('support')} className="hover:text-white transition-colors">Soporte Alumno</button>
+                            </div>
+                            <p className="opacity-50">© 2024 Educatic Uruguay. Todos los derechos reservados.<br/>Este sitio no es parte del sitio web de Facebook o Facebook Inc.</p>
+                        </div>
+                    </footer>
+
+                    <a 
+                        href={whatsappLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl z-50 transition-all hover:scale-110 flex items-center justify-center"
+                        aria-label="Contactar por WhatsApp"
+                    >
+                        <LucideIcon name="MessageCircle" className="w-8 h-8" fill="white" />
+                        <span className="absolute right-full mr-3 bg-white text-slate-800 px-3 py-1 rounded shadow-md text-xs font-bold whitespace-nowrap hidden md:block">
+                            ¿Tenés alguna duda? Hablamos por WhatsApp.
+                        </span>
+                    </a>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<LandingPage />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner Semanal - Estudiar Trabajando</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* AJUSTES EXACTOS PARA IMPRESIÓN A4 */
+        @media print {
+            @page { margin: 0; size: A4; } /* Elimina márgenes del navegador */
+            body { background: white; -webkit-print-color-adjust: exact; padding: 0 !important; }
+            .no-print { display: none !important; }
+            .print-container { 
+                width: 210mm; 
+                height: 296mm; /* Un milímetro menos para evitar salto de página */
+                margin: 0 auto;
+                padding: 10mm 15mm !important; /* Margen interno seguro */
+                box-shadow: none !important;
+                border: none !important;
+                overflow: hidden; /* Evita desbordes */
+            }
+            .print-border { border: 1px solid #000 !important; }
+            /* Forzar líneas de escritura más visibles al imprimir */
+            .writing-line { border-bottom: 1px solid #cbd5e1 !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen p-4 flex flex-col items-center">
+
+    <!-- BARRA DE ACCIÓN (SOLO PANTALLA) -->
+    <div class="no-print w-full max-w-[210mm] mb-6 flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-4 rounded-lg shadow-sm border border-slate-200">
+        <div>
+            <h1 class="text-lg font-bold text-slate-800">Vista Previa de Impresión</h1>
+            <p class="text-sm text-slate-500">Diseñado para hoja A4 vertical.</p>
+        </div>
+        <div class="flex gap-2">
+            <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white font-medium py-2 px-6 rounded-lg transition-colors flex items-center gap-2 cursor-pointer shadow-md">
+                <i data-lucide="printer" class="w-4 h-4"></i> Imprimir Planner
+            </button>
+            <!-- ENLACE CORREGIDO: Ahora apunta a la URL absoluta -->
+            <a href="https://educaticuruguay.com/estudiar-trabajando/" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium py-2 px-4 rounded-lg transition-colors">Volver</a>
+        </div>
+    </div>
+
+    <!-- HOJA A4 (PLANNER) -->
+    <!-- print-container define el tamaño exacto A4 -->
+    <div class="print-container w-full max-w-[210mm] aspect-[210/297] bg-white shadow-xl p-8 md:p-10 flex flex-col relative mx-auto">
+        
+        <!-- CABECERA -->
+        <header class="flex justify-between items-end border-b-2 border-slate-900 pb-2 mb-4 shrink-0">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 uppercase tracking-tight">Planner Semanal</h2>
+                <p class="text-xs text-slate-500 font-medium uppercase tracking-wide">Método Estudiar Trabajando</p>
+            </div>
+            <div class="text-right">
+                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Semana del:</div>
+                <div class="h-6 w-40 border-b border-slate-300 flex items-end justify-center text-slate-600 font-medium text-sm">
+                    <!-- Espacio para escribir fecha -->
+                </div>
+            </div>
+        </header>
+
+        <!-- OBJETIVO PRINCIPAL (Compacto) -->
+        <div class="mb-4 p-3 border border-slate-200 rounded bg-slate-50/50 print:bg-white print:border-slate-300 shrink-0">
+            <h3 class="font-bold text-slate-800 uppercase text-xs mb-1 flex items-center gap-1">
+                <i data-lucide="crosshair" class="w-3 h-3 text-slate-500"></i> Objetivo Prioritario (Solo uno):
+            </h3>
+            <div class="h-6 border-b border-slate-200 border-dashed"></div>
+        </div>
+
+        <!-- GRILLA PRINCIPAL (Flex grow para ocupar espacio disponible) -->
+        <div class="flex gap-4 flex-grow mb-2 h-full overflow-hidden">
+            
+            <!-- COLUMNA IZQUIERDA: DÍAS LABORALES (L-V) -->
+            <div class="w-3/5 flex flex-col gap-2 h-full">
+                <!-- Bloque Lunes -->
+                <div class="flex-1 border border-slate-200 rounded p-2 flex flex-col print:border-slate-400">
+                    <div class="text-xs font-bold text-slate-700 uppercase mb-1">Lunes</div>
+                    <div class="flex-1 flex flex-col gap-2 mt-1">
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                    </div>
+                </div>
+                <!-- Bloque Martes -->
+                <div class="flex-1 border border-slate-200 rounded p-2 flex flex-col print:border-slate-400">
+                    <div class="text-xs font-bold text-slate-700 uppercase mb-1">Martes</div>
+                    <div class="flex-1 flex flex-col gap-2 mt-1">
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                    </div>
+                </div>
+                <!-- Bloque Miércoles -->
+                <div class="flex-1 border border-slate-200 rounded p-2 flex flex-col print:border-slate-400">
+                    <div class="text-xs font-bold text-slate-700 uppercase mb-1">Miércoles</div>
+                    <div class="flex-1 flex flex-col gap-2 mt-1">
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                    </div>
+                </div>
+                <!-- Bloque Jueves -->
+                <div class="flex-1 border border-slate-200 rounded p-2 flex flex-col print:border-slate-400">
+                    <div class="text-xs font-bold text-slate-700 uppercase mb-1">Jueves</div>
+                    <div class="flex-1 flex flex-col gap-2 mt-1">
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                    </div>
+                </div>
+                <!-- Bloque Viernes -->
+                <div class="flex-1 border border-slate-200 rounded p-2 flex flex-col print:border-slate-400">
+                    <div class="text-xs font-bold text-slate-700 uppercase mb-1">Viernes</div>
+                    <div class="flex-1 flex flex-col gap-2 mt-1">
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: FINDE + NOTAS -->
+            <div class="w-2/5 flex flex-col gap-2 h-full">
+                <!-- Sábado -->
+                <div class="h-1/5 border border-slate-200 bg-slate-50/30 rounded p-2 print:bg-white print:border-slate-400">
+                    <div class="text-xs font-bold text-slate-900 uppercase mb-1 flex items-center gap-1">
+                        <i data-lucide="coffee" class="w-3 h-3 text-amber-600"></i> Sábado
+                    </div>
+                    <div class="flex flex-col gap-2 mt-1 h-full">
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                    </div>
+                </div>
+                
+                <!-- Domingo -->
+                <div class="h-1/5 border border-slate-200 bg-slate-50/30 rounded p-2 print:bg-white print:border-slate-400">
+                    <div class="text-xs font-bold text-slate-900 uppercase mb-1 flex items-center gap-1">
+                        <i data-lucide="sun" class="w-3 h-3 text-amber-600"></i> Domingo
+                    </div>
+                    <div class="flex flex-col gap-2 mt-1 h-full">
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                        <div class="h-px bg-slate-100 w-full writing-line"></div>
+                    </div>
+                </div>
+
+                <!-- Notas / Pendientes -->
+                <div class="flex-1 border-2 border-slate-800 rounded p-3 flex flex-col bg-slate-50 print:bg-white print:border-black">
+                    <h4 class="font-bold text-xs uppercase mb-2 flex items-center gap-1 text-slate-900">
+                        <i data-lucide="list-todo" class="w-3 h-3"></i> Notas / Pendientes
+                    </h4>
+                    <!-- Líneas punteadas para notas -->
+                    <div class="flex-1 flex flex-col justify-evenly">
+                        <div class="border-b border-slate-300 border-dashed"></div>
+                        <div class="border-b border-slate-300 border-dashed"></div>
+                        <div class="border-b border-slate-300 border-dashed"></div>
+                        <div class="border-b border-slate-300 border-dashed"></div>
+                        <div class="border-b border-slate-300 border-dashed"></div>
+                        <div class="border-b border-slate-300 border-dashed"></div>
+                        <div class="border-b border-slate-300 border-dashed"></div>
+                        <div class="border-b border-slate-300 border-dashed"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER / UPSELL (Discreto) -->
+        <div class="mt-2 pt-2 border-t border-slate-200 shrink-0 flex items-center justify-between">
+            <div class="text-[10px] text-slate-500 max-w-[70%] leading-tight">
+                <strong>¿Te falta tiempo?</strong> Este planner es solo una herramienta. El <span class="underline decoration-amber-500 decoration-2">sistema completo</span> está en el curso "Cómo Estudiar Trabajando".
+            </div>
+            <div class="text-[9px] text-slate-400 font-bold uppercase tracking-widest text-right">
+                educaticuruguay.com
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

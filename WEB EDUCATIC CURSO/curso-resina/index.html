@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accesorios en Resina - Negocio Rentable</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1368911001305991');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1368911001305991&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1615655114865-4cc1bda5901e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .gold-text {
+            color: #D4AF37;
+        }
+        .btn-gradient {
+            background: linear-gradient(90deg, #D4AF37 0%, #AA8C2C 100%);
+        }
+        
+        /* Estilos específicos para impresión */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- CONTENEDOR PRINCIPAL DE LA LANDING (Se oculta al enviar formulario) -->
+    <div id="main-landing">
+        <!-- 1. SECCIÓN HERO (Gancho Visual y Promesa) -->
+        <header class="hero-bg text-white py-20 px-4 md:px-0">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-block bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-6 tracking-wide uppercase">
+                    Entrenamiento Online + Negocio
+                </div>
+                <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
+                    Domina el Arte de la Resina y <span class="gold-text">Crea tu Propia Marca de Accesorios</span> desde la Comodidad de tu Casa
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 font-light mb-8 max-w-3xl mx-auto">
+                    Olvídate de las piezas pegajosas, las burbujas eternas y el dinero desperdiciado. Descubre el método exacto para lograr acabados cristalinos y convertir tu pasión en un negocio rentable en tiempo récord.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4">
+                    <a href="#registro" class="btn-gradient hover:opacity-90 text-white font-bold py-4 px-8 rounded-lg shadow-lg transform transition hover:-translate-y-1 text-lg w-full md:w-auto">
+                        <i class="fas fa-download mr-2"></i> Quiero mi Guía Gratis
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. SECCIÓN DE CAPTURA (Lead Magnet - El Puente) -->
+        <section id="registro" class="py-16 bg-white relative overflow-hidden">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="bg-blue-50 rounded-2xl shadow-xl border border-blue-100 overflow-hidden flex flex-col md:flex-row">
+                    <!-- Imagen del Lead Magnet (Mockup) -->
+                    <div class="md:w-1/2 bg-gray-200 flex items-center justify-center p-8 bg-[url('https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center">
+                        <div class="bg-white p-6 rounded shadow-lg text-center bg-opacity-95">
+                            <i class="fas fa-book-open text-4xl text-blue-500 mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800">RECURSO GRATUITO</h3>
+                            <p class="text-gray-600 mt-2 font-medium">"El Manual Anti-Desastres: 5 Errores Fatales que Arruinan tu Resina (y cómo evitarlos)"</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Formulario -->
+                    <div class="md:w-1/2 p-8 md:p-12">
+                        <h2 class="text-2xl font-bold mb-2 text-gray-900">Descarga la Guía y Accede a la Presentación</h2>
+                        <p class="text-gray-600 mb-6">Aprende por qué tus piezas no secan y cómo solucionarlo hoy mismo.</p>
+                        
+                        <!-- AGREGADO: name="leads-resina" para identificar en Netlify y data-netlify="true" -->
+                        <form id="leadForm" name="leads-resina" method="POST" data-netlify="true" class="space-y-4" onsubmit="handleFormSubmit(event)">
+                            <!-- AGREGADO: Input oculto necesario para Netlify AJAX -->
+                            <input type="hidden" name="form-name" value="leads-resina" />
+                            
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Tu Nombre</label>
+                                <!-- AGREGADO: name="nombre" -->
+                                <input type="text" name="nombre" required placeholder="Ej. María Pérez" class="w-full px-4 py-3 rounded-lg bg-white border border-gray-300 focus:border-blue-500 focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Tu Mejor Correo</label>
+                                <!-- AGREGADO: name="email" -->
+                                <input type="email" name="email" required placeholder="ejemplo@correo.com" class="w-full px-4 py-3 rounded-lg bg-white border border-gray-300 focus:border-blue-500 focus:outline-none transition-colors">
+                            </div>
+                            <button type="submit" class="w-full btn-gradient text-white font-bold py-4 rounded-lg shadow-md hover:opacity-90 transition mt-4">
+                                DESCARGAR GRATIS Y VER LA CLASE &rarr;
+                            </button>
+                            <p class="text-xs text-gray-400 text-center mt-3"><i class="fas fa-lock"></i> Tus datos están 100% seguros.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECCIÓN DE PROBLEMA/SOLUCIÓN (Agitación y Presentación) -->
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-3xl mx-auto px-4 text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">¿Te sientes identificada con esto?</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto mb-8"></div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pain Point 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border-b-4 border-red-400">
+                    <div class="text-red-400 text-4xl mb-4"><i class="fas fa-tired"></i></div>
+                    <h3 class="text-xl font-bold mb-3">La pesadilla de las burbujas</h3>
+                    <p class="text-gray-600">Gastas dinero en materiales costosos, mezclas con cuidado, y al final... tu pieza parece una soda llena de gas. Arruinada.</p>
+                </div>
+                <!-- Pain Point 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border-b-4 border-red-400">
+                    <div class="text-red-400 text-4xl mb-4"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Piezas blandas o pegajosas</h3>
+                    <p class="text-gray-600">Pasan 24 o 48 horas y la resina sigue flexible o se dobla. Nada peor que entregar un pedido y que se deforme.</p>
+                </div>
+                <!-- Pain Point 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border-b-4 border-red-400">
+                    <div class="text-red-400 text-4xl mb-4"><i class="fas fa-search-dollar"></i></div>
+                    <h3 class="text-xl font-bold mb-3">No sabes cuánto cobrar</h3>
+                    <p class="text-gray-600">Regalas tu trabajo porque no sabes calcular costos, o peor, nadie te compra porque tus fotos no reflejan la calidad de tu arte.</p>
+                </div>
+            </div>
+
+            <!-- The Solution Pivot -->
+            <div class="max-w-5xl mx-auto px-4 mt-16 bg-white rounded-2xl p-8 md:p-12 shadow-lg flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/2 w-full">
+                    <!-- Video de Bienvenida Embed -->
+                    <div class="relative w-full pb-[56.25%] h-0 bg-gray-900 rounded-xl overflow-hidden border-4 border-yellow-400 shadow-2xl group">
+                    <iframe 
+                            src="https://drive.google.com/file/d/1Ge9aEDdprwxOTHk6dMCm47Eof8b7KKSg/preview" 
+                            class="absolute top-0 left-0 w-full h-full"
+                            frameborder="0"
+                            allow="autoplay; fullscreen"
+                            allowfullscreen>
+                    </iframe>
+                    </div>
+                    <p class="text-center text-sm text-gray-500 mt-3 font-semibold">
+                        <i class="fas fa-play-circle text-pink-600 mr-1"></i> Mira el mensaje de bienvenida de Jenny
+                    </p>
+                </div>
+                <div class="md:w-1/2 w-full">
+                    <h3 class="text-2xl font-bold text-purple-900 mb-4">No es tu culpa, es falta de método.</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        La resina es química, pero también es arte y negocio. Muchas emprendedoras se rinden justo antes de lograr el éxito porque nadie les enseñó los trucos profesionales.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Presentamos el programa <strong>"Accesorios en Resina para Emprender"</strong> con la experta <strong class="text-gray-900">Jenny Barbosa</strong>. No es solo un curso de manualidades; es tu hoja de ruta para pasar de hobby costoso a negocio rentable, con soporte directo por WhatsApp.
+                    </p>
+                    <div class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
+                        <p class="text-sm text-purple-800 italic">"He ayudado a miles de mujeres a dejar sus trabajos de 9 a 5 gracias a la resina. Quiero que tú seas la próxima." — Jenny B.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECCIÓN 'LO QUE LOGRARÁS' (Bullets de fascinación) -->
+        <section class="py-20 bg-indigo-900 text-white relative">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+            
+            <div class="max-w-5xl mx-auto px-4 relative z-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Lo que serás capaz de crear (y vender)</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="fas fa-check-circle text-yellow-400 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-xl font-bold text-white">Efecto Océano Realista</h4>
+                            <p class="text-indigo-200 mt-1">Domina la técnica de las olas y la espuma blanca para crear piezas que evocan el mar y se venden solas en verano.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="fas fa-check-circle text-yellow-400 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-xl font-bold text-white">Encapsulado de Recuerdos</h4>
+                            <p class="text-indigo-200 mt-1">Aprende a eternizar fotos, pelaje o dientes de mascotas y flores de boda. Piezas de alto valor sentimental por las que los clientes pagan más.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="fas fa-check-circle text-yellow-400 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-xl font-bold text-white">Efecto Mármol y Geoda</h4>
+                            <p class="text-indigo-200 mt-1">Crea texturas elegantes y sofisticadas que parecen piedras preciosas naturales, ideales para joyería de alta gama.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="fas fa-camera text-pink-400 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-xl font-bold text-white">Módulo de Fotografía y Negocio</h4>
+                            <p class="text-indigo-200 mt-1">Deja de tomar fotos oscuras. Aprende a usar tu celular para fotos "de catálogo" y domina la estructura de precios para asegurar tu ganancia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SECCIÓN DE CIERRE (Oferta y CTA) -->
+        <section class="py-20 bg-white">
+            <div class="max-w-3xl mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">¿Lista para dejar de improvisar y empezar a facturar?</h2>
+                
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 text-left mb-10 rounded shadow-sm">
+                    <h4 class="font-bold text-yellow-800 text-lg mb-2"><i class="fas fa-gift mr-2"></i> BONUS EXCLUSIVOS SI ACCEDES HOY:</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><i class="fas fa-leaf text-green-500 mr-3"></i> <strong>Masterclass de Secado de Flores Naturales:</strong> Para que uses flores reales sin que se pudran en la resina.</li>
+                        <li class="flex items-center"><i class="fas fa-award text-blue-500 mr-3"></i> <strong>Certificado Oficial de Finalización:</strong> Avala tus conocimientos ante tus clientes.</li>
+                        <li class="flex items-center"><i class="fab fa-whatsapp text-green-600 mr-3"></i> <strong>Soporte y Comunidad:</strong> Nunca estarás sola creando.</li>
+                    </ul>
+                </div>
+
+                <p class="text-xl text-gray-600 mb-8">
+                    Descarga primero tu guía gratuita de errores comunes y te llevaremos directo a la oferta especial del curso completo.
+                </p>
+
+                <button onclick="document.getElementById('registro').scrollIntoView({behavior: 'smooth'})" class="w-full md:w-auto btn-gradient text-white font-extrabold py-5 px-10 rounded-full shadow-xl transform transition hover:scale-105 text-xl">
+                    SÍ, QUIERO LA GUÍA Y VER LA OFERTA &rarr;
+                </button>
+                
+                <div class="mt-6 flex justify-center items-center space-x-4 text-sm text-gray-400">
+                    <span><i class="fas fa-shield-alt"></i> Compra Segura</span>
+                    <span><i class="fas fa-star text-yellow-400"></i> +1000 Alumnas</span>
+                    <span><i class="fas fa-check"></i> Acceso de por vida</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-gray-900 text-gray-500 py-8 text-center text-sm">
+            <p>&copy; 2024 Emprendimiento con Resina. Todos los derechos reservados.</p>
+            <p class="mt-2">Este sitio no es parte del sitio web de Facebook o Facebook Inc.</p>
+        </footer>
+    </div>
+    <!-- FIN CONTENEDOR LANDING -->
+
+    <!-- CONTENEDOR DE LA GUÍA / GRACIAS (Se muestra al enviar formulario) -->
+    <div id="thank-you-guide" class="hidden min-h-screen bg-gray-50">
+        <!-- Banner de Redirección -->
+        <div class="bg-indigo-900 text-white p-4 text-center sticky top-0 z-50 shadow-lg no-print">
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-center items-center gap-4">
+                <p class="font-bold text-lg animate-pulse"><i class="fas fa-clock mr-2"></i> ¡Espera! Tu oferta especial expira pronto.</p>
+                <a href="https://go.hotmart.com/V104130807M?dp=1" target="_blank" class="bg-yellow-400 hover:bg-yellow-500 text-indigo-900 font-extrabold py-2 px-6 rounded-full transition transform hover:scale-105">
+                    VER OFERTA COMPLETA DE JENNY BARBOSA &rarr;
+                </a>
+            </div>
+            <p id="redirect-timer" class="text-xs text-indigo-300 mt-2">Redirigiendo a Hotmart en 20 segundos...</p>
+        </div>
+
+        <div class="max-w-4xl mx-auto p-8 bg-white shadow-xl my-8 rounded-xl" id="printable-area">
+            <div class="text-center border-b-2 border-gray-100 pb-6 mb-8">
+                <div class="inline-block bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase no-print">
+                    <i class="fas fa-check-circle"></i> Registro Exitoso
+                </div>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-2 font-heading">Manual Anti-Desastres de Resina</h1>
+                <p class="text-gray-500">Guía Práctica para Principiantes | Por Jenny Barbosa</p>
+                <button onclick="window.print()" class="mt-4 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded inline-flex items-center no-print">
+                    <i class="fas fa-print mr-2"></i> Imprimir Guía
+                </button>
+            </div>
+
+            <!-- Contenido de la Guía -->
+            <div class="prose max-w-none text-gray-700">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-red-500 mb-2">Error #1: Mezclar por volumen y no por peso</h3>
+                        <p>La mayoría de las resinas epóxicas profesionales requieren una mezcla exacta. Si usas vasitos medidores "a ojo", la mezcla química falla. <br><strong>Solución:</strong> Usa siempre una báscula digital de cocina (gramera).</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-red-500 mb-2">Error #2: Humedad y Temperatura</h3>
+                        <p>Si tu habitación está muy fría (menos de 20°C) o hay mucha humedad, la resina se pondrá opaca ("blushing"). <br><strong>Solución:</strong> Trabaja en ambientes cálidos o usa un deshumidificador.</p>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-400 mb-8">
+                    <h3 class="text-xl font-bold text-yellow-800 mb-2">Error #3: El enemigo silencioso (Las Flores Frescas)</h3>
+                    <p>Muchas principiantes ponen flores recién cortadas en la resina. ¿El resultado? La flor se pudre dentro de la pieza y se pone marrón a los días.</p>
+                    <p class="font-bold mt-2 text-yellow-900">Solución: Debes deshidratar las flores en Silica Gel antes de encapsularlas. (Esto lo enseñamos a fondo en el curso).</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-red-500 mb-2">Error #4: Batir como si fuera huevo</h3>
+                        <p>Al mezclar la parte A y B, si bates muy rápido introduces miles de micro-burbujas imposibles de sacar. <br><strong>Solución:</strong> Mezcla lento y constante por 3-5 minutos.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-red-500 mb-2">Error #5: Moldes sucios o viejos</h3>
+                        <p>Si tu molde ha perdido el brillo, tu pieza saldrá opaca. No es la resina, ¡es el molde! <br><strong>Solución:</strong> Cuida tus moldes con desmoldante y límpialos con cinta adhesiva, no con agua.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Final en la Guía -->
+            <div class="mt-12 p-8 bg-gradient-to-r from-purple-600 to-indigo-700 rounded-xl text-white text-center no-print">
+                <h2 class="text-2xl font-bold mb-4">¿Quieres aprender a aplicar todo esto paso a paso?</h2>
+                <p class="mb-6 text-indigo-100">Esta guía es solo el comienzo. En el curso completo aprenderás técnica, negocio y fotografía.</p>
+                <a href="https://go.hotmart.com/V104130807M?dp=1" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-indigo-900 font-extrabold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 text-lg animate-bounce">
+                    VER EL CURSO COMPLETO Y OFERTA &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Lógica -->
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Evita que la página se recargue realmente
+            
+            const myForm = event.target;
+            const formData = new FormData(myForm);
+
+            // Enviar datos a Netlify usando AJAX
+            fetch("/", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(formData).toString(),
+            })
+            .then(() => {
+                // SI EL ENVÍO ES EXITOSO:
+                
+                // 1. Disparar Evento de Lead a Facebook (Pixel)
+                if (typeof fbq === 'function') {
+                    fbq('track', 'Lead');
+                }
+
+                // 2. Ocultar la Landing Page
+                document.getElementById('main-landing').style.display = 'none';
+                
+                // 3. Mostrar la Guía
+                const guideSection = document.getElementById('thank-you-guide');
+                guideSection.classList.remove('hidden');
+                window.scrollTo(0, 0); // Subir al inicio
+
+                // 4. Iniciar contador de redirección
+                let seconds = 20;
+                const timerElement = document.getElementById('redirect-timer');
+                
+                const interval = setInterval(() => {
+                    seconds--;
+                    if (seconds > 0) {
+                        timerElement.innerText = `Redirigiendo a Hotmart en ${seconds} segundos...`;
+                    } else {
+                        clearInterval(interval);
+                        window.location.href = "https://go.hotmart.com/V104130807M?dp=1";
+                    }
+                }, 1000);
+            })
+            .catch((error) => {
+                alert("Hubo un error al enviar tus datos. Por favor intenta de nuevo.");
+                console.error(error);
+            });
+        }
+    </script>
+</body>
+</html>
